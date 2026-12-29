@@ -64,3 +64,8 @@ figcaption{color:var(--g);font-weight:700;font-size:18px;margin-top:4px}
 .keep{padding:4px 2px}li small{display:block;font-size:15px;color:var(--mut)}
 .eff{background:var(--card);border-radius:12px;padding:4px 16px}
 .eff p{padding:10px 0;border-top:1px solid var(--press)}.eff p:first-child{border:0}.eff b{display:block;color:var(--g)}
+.sch{width:100%;height:auto;color:inherit}
+.sch .c{fill:var(--card);stroke:var(--mut);stroke-width:2}.sch .l{fill:none;stroke:var(--mut);stroke-width:1.5;opacity:.6}
+.sch .g{stroke:var(--mut);stroke-width:1.5;opacity:.5}.sch .b,.sch .b *{fill:#0B1420;stroke:var(--mut);stroke-width:1.5}
+.sch .on *{fill:var(--g);stroke:var(--g)}.sch .fl{stroke:var(--am);stroke-width:2.5;fill:none}.sch .pt,.sch .no{fill:var(--am)}
+.sch text{font-size:15px;font-weight:700;fill:var(--ink)}.sch .nn{fill:var(--bg);text-anchor:middle}

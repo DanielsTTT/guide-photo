@@ -178,17 +178,17 @@ function details(r) {
 }
 function steps(r) {
   const s = [], main = 'Molette près du déclencheur';
-  s.push(['Zoom', r.zoom === 'libre' ? 'comme tu veux' : r.zoom.includes('à') ? 'entre ' + r.zoom.replace('à', 'et') : 'sur ' + r.zoom]);
-  s.push(['Molette du dessus', 'sur ' + r.mode]);
-  if (r.mode === 'M' || r.mode === 'Tv') s.push([main, "jusqu'à " + canon(r.vitesse)]);
-  if (r.mode === 'Av') s.push([main, "jusqu'à " + r.ouverture]);
-  if (r.mode === 'M') s.push(['Touche Av +/- maintenue', "tourne jusqu'à " + r.ouverture]);
-  else s.push(['Touche Av +/- maintenue', 'tourne : luminosité sur ' + r.correction]);
-  s.push(['Touche ISO', r.iso]);
-  s.push(["Bouton de l'objectif", /^MF/.test(r.mise_au_point) ? 'sur MF' : 'sur AF']);
-  if (/AI Servo/.test(r.mise_au_point)) s.push(['Touche AF', 'AI Servo']);
-  if (r.id === 'per_nuit') s.push(['Flash intégré', 'levé']);
-  if (r.trepied === 'impératif' && r.id !== 'vil_feux') s.push(['Retardateur', '2 secondes']);
+  s.push(['Zoom', r.zoom === 'libre' ? 'comme tu veux' : r.zoom.includes('à') ? 'entre ' + r.zoom.replace('à', 'et') : 'sur ' + r.zoom, 'zoom']);
+  s.push(['Molette du dessus', 'sur ' + r.mode, 'mode']);
+  if (r.mode === 'M' || r.mode === 'Tv') s.push([main, "jusqu'à " + canon(r.vitesse), 'main']);
+  if (r.mode === 'Av') s.push([main, "jusqu'à " + r.ouverture, 'main']);
+  if (r.mode === 'M') s.push(['Touche Av +/- maintenue', "tourne jusqu'à " + r.ouverture, 'av']);
+  else s.push(['Touche Av +/- maintenue', 'tourne : luminosité sur ' + r.correction, 'av']);
+  s.push(['Touche ISO', r.iso, 'iso']);
+  s.push(["Bouton de l'objectif", /^MF/.test(r.mise_au_point) ? 'sur MF' : 'sur AF', 'afmf']);
+  if (/AI Servo/.test(r.mise_au_point)) s.push(['Touche AF', 'AI Servo', 'af']);
+  if (r.id === 'per_nuit') s.push(['Flash intégré', 'levé', 'flash']);
+  if (r.trepied === 'impératif' && r.id !== 'vil_feux') s.push(['Retardateur', '2 secondes', 'timer']);
   return s;
 }
 const V = {
@@ -224,7 +224,8 @@ const V = {
     <div class="push opts">${btn('Adjustments', 'Où régler ?', '', 'go:aide')}${btn('Bulb', 'Comprendre et progresser', '', 'go:comprendre')}${btn('Check', "J'ai fait une photo test", '', 'go:test', 'main')}</div>`;
   },
   aide: ({r}) => `${top_('Où régler ?')}<ol>${steps(r).map(([a, b], i) => `<li><i>${i + 1}</i><div><b>${a}</b><span>${b}</span></div></li>`).join('')}</ol>
-    ${r.vitesse !== 'auto' ? `<p class="note">Sur le Canon, 10" veut dire 10 secondes, alors que 10 tout court veut dire 1/10.</p>` : ''}`,
+    ${r.vitesse !== 'auto' ? `<p class="note">Sur le Canon, 10" veut dire 10 secondes, alors que 10 tout court veut dire 1/10.</p>` : ''}
+    ${schema(steps(r))}`,
   comprendre: ({r}) => `${top_('Comprendre et progresser')}<h1 class="scene" tabindex="-1">${r.scene}</h1>
     <h2>Si tu changes un réglage</h2><div class="eff">${effects(r).map(([a, b]) => `<p><b>${a}</b>${b}</p>`).join('')}</div>
     <h2>Astuces pour cette photo</h2><ol>${tips(r).map(([i, a, b]) => `<li>${icon(i)}<div><b>${a}</b><small>${b}</small></div></li>`).join('')}</ol>`,
