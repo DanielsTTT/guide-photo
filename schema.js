@@ -6,22 +6,24 @@ const COMMANDES = {
   flash:  {v: 'dessus', x: 288, y: 197, lx: 326, ly: 197, n: 'Flash', d: '<circle cx="280" cy="197" r="8"/>'},
   main:   {v: 'dessus', x: 290, y: 171, lx: 326, ly: 150, n: 'Molette', d: '<rect x="261" y="168" width="29" height="11" rx="3"/>'},
   mode:   {v: 'dessus', x: 264, y: 240, lx: 326, ly: 262, n: 'Modes', d: '<circle cx="247" cy="223" r="24"/>'},
-  av:     {v: 'dos', x: 252, y: 83, lx: 322, ly: 85, n: 'Av +/-', d: '<circle cx="243" cy="82" r="9"/>'},
-  iso:    {v: 'dos', x: 268, y: 143, lx: 322, ly: 127, n: 'ISO', d: '<path d="M250 153a18 18 0 0 1 24 0l7-9a30 30 0 0 0-38 0z"/>'},
-  af:     {v: 'dos', x: 291, y: 166, lx: 322, ly: 166, n: 'AF', d: '<path d="M275 154a18 18 0 0 1 0 24l9 7a30 30 0 0 0 0-38z"/>'},
-  timer:  {v: 'dos', x: 236, y: 180, lx: 204, ly: 262, n: 'Retardateur', d: '<path d="M249 154a18 18 0 0 0 0 24l-9 7a30 30 0 0 1 0-38z"/>'}
+  av:     {v: 'dos', x: 228, y: 102, lx: 322, ly: 92, n: 'Av +/-', d: '<circle cx="218" cy="103" r="9"/>'},
+  iso:    {v: 'dos', x: 251, y: 142, lx: 322, ly: 129, n: 'ISO', d: '<path d="M229 152a18 18 0 0 1 24 0l7-9a30 30 0 0 0-38 0z"/>'},
+  af:     {v: 'dos', x: 270, y: 165, lx: 322, ly: 166, n: 'AF', d: '<path d="M254 153a18 18 0 0 1 0 24l9 7a30 30 0 0 0 0-38z"/>'},
+  timer:  {v: 'dos', x: 213, y: 178, lx: 184, ly: 262, n: 'Retardateur', d: '<path d="M228 153a18 18 0 0 0 0 24l-9 7a30 30 0 0 1 0-38z"/>'}
 };
 const FOND = {
   dessus: `<path class="c" d="M112 16h102q6 0 6 6v18l3 6v120H103V46l3-6V22q0-6 6-6z"/><path class="l" d="M106 40h114M103 53h120M103 107h120"/>
     <path class="c" d="M66 214q0-14 12-20l28-16q8-5 10-14l5-40q1-11 12-11h62q11 0 12 11l5 34q2 15 14 15 14 0 19-15 6-18 24-18h12q17 0 20 18l7 40v58q0 16-16 16H82q-16 0-16-16z"/>
     <path class="l" d="M136 164h54v44h-54z"/><rect class="b" x="140" y="208" width="42" height="40" rx="3"/>
     <circle class="b" cx="268" cy="152" r="9"/><rect class="b" x="273" y="222" width="8" height="18" rx="4"/>`,
-  dos: `<path class="c" d="M20 66q0-14 14-14h58l12-28q3-6 10-6h72q7 0 10 6l12 28h80q14 0 14 14v152q0 14-14 14H34q-14 0-14-14z"/>
-    <rect class="b" x="116" y="28" width="68" height="24" rx="6"/><rect class="b" x="36" y="68" width="186" height="136" rx="6"/>
-    <circle class="b" cx="222" cy="58" r="6"/><circle class="b" cx="268" cy="62" r="6"/><circle class="b" cx="290" cy="62" r="6"/>
-    <circle class="b" cx="243" cy="112" r="7"/><circle class="b" cx="281" cy="112" r="7"/>
-    <circle class="b" cx="262" cy="166" r="11"/><path class="b" d="M250 179a18 18 0 0 0 24 0l7 9a30 30 0 0 1-38 0z"/>
-    <circle class="b" cx="243" cy="215" r="7"/><circle class="b" cx="281" cy="215" r="7"/>`
+  dos: `<rect class="c" x="207" y="26" width="50" height="22" rx="4"/><path class="g" d="M215 30v12M223 30v12M231 30v12M239 30v12M247 30v12"/>
+    <path class="c" d="M20 74q0-14 14-16l48-8 16-32q4-8 12-8h56q8 0 12 8l16 26 96 8q16 2 18 18v138q0 14-14 14H34q-14 0-14-14z"/>
+    <rect class="b" x="92" y="26" width="92" height="54" rx="9"/><rect class="b" x="110" y="36" width="56" height="32" rx="5"/>
+    <rect class="b" x="39" y="92" width="163" height="122" rx="6"/><path class="l" d="M226 66q28-8 30 14 2 22 26 34 12 10 4 20"/>
+    <circle class="b" cx="205" cy="68" r="6"/><circle class="b" cx="274" cy="67" r="6"/><circle class="b" cx="295" cy="69" r="6"/>
+    <circle class="b" cx="218" cy="130" r="7"/><circle class="b" cx="247" cy="124" r="7"/>
+    <circle class="b" cx="241" cy="165" r="11"/><path class="b" d="M229 178a18 18 0 0 0 24 0l7 9a30 30 0 0 1-38 0z"/>
+    <circle class="b" cx="218" cy="203" r="7"/><circle class="b" cx="247" cy="205" r="7"/>`
 };
 function schema(etapes) {
   const vue = (v, titre, h) => {
